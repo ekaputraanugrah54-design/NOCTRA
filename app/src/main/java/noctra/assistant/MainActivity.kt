@@ -1,5 +1,5 @@
 package noctra.assistant
-
+import androidx.compose.foundation.clickable
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -112,7 +112,7 @@ fun NoctraHome() {
             Spacer(Modifier.height(10.dp))
 
             Text(
-                "Halo, Eka!",
+                "Halo, Noctra siap bantu!"
                 color = Color.White,
                 fontSize = 32.sp,
                 fontWeight = FontWeight.Bold
@@ -249,15 +249,24 @@ fun NoctraHome() {
                         }
                     }
                 )
-
-                Box(
-                    modifier = Modifier
-                        .size(42.dp)
-                        .background(Violet, CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text(
-                        "↑",
+Box(
+    modifier = Modifier
+        .size(42.dp)
+        .background(Violet, CircleShape)
+        .clickable {
+            if (message.isNotBlank()) {
+                message = ""
+            }
+        },
+    contentAlignment = Alignment.Center
+) {
+    Text(
+        "↑",
+        color = Color.White,
+        fontSize = 24.sp,
+        fontWeight = FontWeight.Bold
+    )
+}
                         color = Color.White,
                         fontSize = 24.sp,
                         fontWeight = FontWeight.Bold
