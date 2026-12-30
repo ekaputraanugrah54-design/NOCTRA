@@ -1,9 +1,11 @@
+
 package noctra.assistant
-import androidx.compose.foundation.clickable
+
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -14,6 +16,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -35,17 +38,14 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun NoctraHome() {
     var message by remember { mutableStateOf("") }
+    var sentMessage by remember { mutableStateOf("") }
 
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(
                 Brush.verticalGradient(
-                    listOf(
-                        Color(0xFF211238),
-                        Black,
-                        Color(0xFF100B18)
-                    )
+                    listOf(Color(0xFF211238), Black, Color(0xFF100B18))
                 )
             )
     ) {
@@ -54,223 +54,135 @@ fun NoctraHome() {
                 .fillMaxSize()
                 .padding(20.dp)
         ) {
-
-            // HEADER
-            Row(
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier
                         .size(46.dp)
                         .background(
-                            Brush.linearGradient(
-                                listOf(Violet, Red)
-                            ),
+                            Brush.linearGradient(listOf(Violet, Red)),
                             RoundedCornerShape(16.dp)
                         ),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(
-                        "N",
-                        color = Color.White,
-                        fontSize = 27.sp,
-                        fontWeight = FontWeight.Bold
-                    )
+                    Text("N", color = Color.White, fontSize = 27.sp,
+                        fontWeight = FontWeight.Bold)
                 }
 
                 Spacer(Modifier.width(12.dp))
 
                 Column {
-                    Text(
-                        "NOCTRA",
-                        color = Color.White,
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Text(
-                        "YOUR AI ASSISTANT",
-                        color = Color.LightGray,
-                        fontSize = 9.sp
-                    )
+                    Text("NOCTRA", color = Color.White,
+                        fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text("YOUR AI ASSISTANT", color = Color.LightGray,
+                        fontSize = 9.sp)
                 }
-
-                Spacer(Modifier.weight(1f))
-
-                Text("⋮", color = Color.White, fontSize = 28.sp)
             }
 
-            Spacer(Modifier.height(55.dp))
+            Spacer(Modifier.height(45.dp))
 
-            // GREETING
-            Text(
-                "WELCOME BACK",
-                color = Violet,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.Bold
-            )
+            Text("WELCOME BACK", color = Violet,
+                fontSize = 12.sp, fontWeight = FontWeight.Bold)
 
             Spacer(Modifier.height(10.dp))
 
-            Text(
-                "Halo, Noctra siap bantu!"
-                color = Color.White,
-                fontSize = 32.sp,
-                fontWeight = FontWeight.Bold
-            )
+            Text("Halo, Noctra siap bantu!",
+                color = Color.White, fontSize = 28.sp,
+                fontWeight = FontWeight.Bold)
 
             Spacer(Modifier.height(8.dp))
 
-            Text(
-                "Ada yang bisa aku bantu hari ini?",
-                color = Color.LightGray,
-                fontSize = 15.sp
-            )
+            Text("Ada yang bisa aku bantu hari ini?",
+                color = Color.LightGray, fontSize = 15.sp)
 
-            Spacer(Modifier.height(30.dp))
+            Spacer(Modifier.height(25.dp))
 
-            // AI STATUS CARD
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(24.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = Glass
-                )
+                colors = CardDefaults.cardColors(containerColor = Glass)
             ) {
-                Column(
-                    modifier = Modifier.padding(20.dp)
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(10.dp)
-                                .background(
-                                    Color(0xFF4ADE80),
-                                    CircleShape
-                                )
-                        )
+                Column(Modifier.padding(20.dp)) {
+                    Text("● SYSTEM ONLINE",
+                        color = Color(0xFF4ADE80),
+                        fontSize = 11.sp, fontWeight = FontWeight.Bold)
 
-                        Spacer(Modifier.width(8.dp))
+                    Spacer(Modifier.height(16.dp))
 
-                        Text(
-                            "SYSTEM ONLINE",
-                            color = Color(0xFF4ADE80),
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-
-                    Spacer(Modifier.height(18.dp))
-
-                    Text(
-                        "NOCTRA AI",
-                        color = Color.White,
-                        fontSize = 22.sp,
-                        fontWeight = FontWeight.Bold
-                    )
+                    Text("NOCTRA AI", color = Color.White,
+                        fontSize = 22.sp, fontWeight = FontWeight.Bold)
 
                     Spacer(Modifier.height(6.dp))
 
-                    Text(
-                        "Siap menemani ide dan aktivitasmu.",
-                        color = Color.LightGray,
-                        fontSize = 13.sp
-                    )
+                    Text("Siap menemani ide dan aktivitasmu.",
+                        color = Color.LightGray, fontSize = 13.sp)
                 }
             }
 
-            Spacer(Modifier.height(28.dp))
+            Spacer(Modifier.height(25.dp))
 
-            Text(
-                "QUICK ACCESS",
-                color = Color.White,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Bold
-            )
+            Text("QUICK ACCESS", color = Color.White,
+                fontSize = 13.sp, fontWeight = FontWeight.Bold)
 
             Spacer(Modifier.height(14.dp))
 
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 QuickCard("✦", "AI Chat", Modifier.weight(1f))
                 QuickCard("⌘", "Explore", Modifier.weight(1f))
             }
 
             Spacer(Modifier.height(12.dp))
 
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 QuickCard("▤", "Library", Modifier.weight(1f))
                 QuickCard("⚙", "Settings", Modifier.weight(1f))
             }
 
             Spacer(Modifier.weight(1f))
 
-            // MESSAGE INPUT
+            if (sentMessage.isNotEmpty()) {
+                Text("Pesan terkirim: $sentMessage",
+                    color = Color.LightGray, fontSize = 12.sp)
+                Spacer(Modifier.height(8.dp))
+            }
+
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(
-                        Glass,
-                        RoundedCornerShape(50.dp)
-                    )
+                    .background(Glass, RoundedCornerShape(50.dp))
                     .padding(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    "+",
-                    color = Violet,
-                    fontSize = 25.sp,
-                    modifier = Modifier.padding(horizontal = 10.dp)
-                )
-
                 BasicTextField(
                     value = message,
                     onValueChange = { message = it },
-                    modifier = Modifier.weight(1f),
+                    modifier = Modifier.weight(1f).padding(horizontal = 12.dp),
                     singleLine = true,
-                    textStyle = androidx.compose.ui.text.TextStyle(
-                        color = Color.White,
-                        fontSize = 14.sp
-                    ),
+                    textStyle = TextStyle(color = Color.White, fontSize = 14.sp),
                     decorationBox = { innerTextField ->
                         Box {
                             if (message.isEmpty()) {
-                                Text(
-                                    "Tanyakan sesuatu...",
-                                    color = Color.Gray,
-                                    fontSize = 14.sp
-                                )
+                                Text("Tanyakan sesuatu...",
+                                    color = Color.Gray, fontSize = 14.sp)
                             }
                             innerTextField()
                         }
                     }
                 )
-Box(
-    modifier = Modifier
-        .size(42.dp)
-        .background(Violet, CircleShape)
-        .clickable {
-            if (message.isNotBlank()) {
-                message = ""
-            }
-        },
-    contentAlignment = Alignment.Center
-) {
-    Text(
-        "↑",
-        color = Color.White,
-        fontSize = 24.sp,
-        fontWeight = FontWeight.Bold
-    )
-}
-                        color = Color.White,
-                        fontSize = 24.sp,
-                        fontWeight = FontWeight.Bold
-                    )
+
+                Box(
+                    modifier = Modifier
+                        .size(42.dp)
+                        .background(Violet, CircleShape)
+                        .clickable {
+                            if (message.isNotBlank()) {
+                                sentMessage = message.trim()
+                                message = ""
+                            }
+                        },
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text("↑", color = Color.White,
+                        fontSize = 24.sp, fontWeight = FontWeight.Bold)
                 }
             }
 
@@ -288,9 +200,7 @@ fun QuickCard(
     Card(
         modifier = modifier.height(100.dp),
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = Glass
-        )
+        colors = CardDefaults.cardColors(containerColor = Glass)
     ) {
         Column(
             modifier = Modifier
@@ -298,20 +208,11 @@ fun QuickCard(
                 .padding(16.dp),
             verticalArrangement = Arrangement.Center
         ) {
-            Text(
-                symbol,
-                color = Violet,
-                fontSize = 24.sp
-            )
-
+            Text(symbol, color = Violet, fontSize = 24.sp)
             Spacer(Modifier.height(8.dp))
-
-            Text(
-                title,
-                color = Color.White,
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Medium
-            )
+            Text(title, color = Color.White,
+                fontSize = 14.sp, fontWeight = FontWeight.Medium)
         }
     }
 }
+
